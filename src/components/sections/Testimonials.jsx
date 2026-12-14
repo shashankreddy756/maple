@@ -1,0 +1,75 @@
+import { useCallback, useEffect, useState } from 'react'
+import useEmblaCarousel from 'embla-carousel-react'
+import Autoplay from 'embla-carousel-autoplay'
+import { motion } from 'framer-motion'
+import Reveal from '../ui/Reveal'
+import Icon from '../ui/Icon'
+import { TESTIMONIALS } from '../../data/content'
+import { cn } from '../../lib/utils'
+
+export default function Testimonials() {
+  const [emblaRef, embla] = useEmblaCarousel({ loop: true, align: 'center' }, [Autoplay({ delay: 5500, stopOnInteraction: false, stopOnMouseEnter: true })])
+  const [idx, setIdx] = useState(0)
+
+  const onSelect = useCallback(() => embla && setIdx(embla.selectedScrollSnap()), [embla])
+  useEffect(() => {
+    if (!embla) return
+    embla.on('select', onSelect)
+    onSelect()
+    return () => embla.off('select', onSelect)
+  }, [embla, onSelect])
+
+  return (
+    <section id="testimonials" className="section-pad bg-forest text-cream">
+      <div className="container-x">
+        <Reveal className="mx-auto max-w-2xl text-center">
+          <p className="eyebrow !text-sage">Kind words</p>
+          <h2 className="mt-3 text-fluid-h2 font-semibold">Loved by homes and workplaces.</h2>
+        </Reveal>
+
+        <div className="mt-14 overflow-hidden" ref={emblaRef} data-cursor="Drag">
+          <div className="flex">
+            {TESTIMONIALS.map((t, i) => (
+              <div key={t.name} className="min-w-0 shrink-0 basis-full px-3 md:basis-[60%]">
+                <motion.blockquote
+                  animate={{ scale: idx === i ? 1 : 0.94, opacity: idx === i ? 1 : 0.5 }}
+                  transition={{ duration: 0.5 }}
+                  className="h-full rounded-4xl bg-white/5 p-8 sm:p-10"
+                >
+                  <div className="flex gap-1 text-accent" aria-label="5 out of 5 stars">
+                    {[0, 1, 2, 3, 4].map((s) => (
+                      <motion.span key={s} initial={{ scale: 0 }} animate={idx === i ? { scale: 1 } : { scale: 0.6 }} transition={{ delay: s * 0.08, type: 'spring' }}>
+                        <Icon name="Star" size={20} fill="currentColor" />
+                      </motion.span>
+                    ))}
+                  </div>
+                  <p className="mt-5 font-serif text-xl leading-relaxed sm:text-2xl">“{t.text}”</p>
+                  <footer className="mt-7 flex items-center gap-4">
+                    <img src={t.img} alt={`${t.name}, ${t.role}`} width="56" height="56" loading="lazy" className="h-14 w-14 rounded-full object-cover" />
+                    <div>
+                      <p className="font-bold">{t.name}</p>
+                      <p className="text-sm text-cream/60">{t.role}</p>
+                    </div>
+                  </footer>
+                </motion.blockquote>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-8 flex justify-center gap-2" role="tablist" aria-label="Testimonial navigation">
+          {TESTIMONIALS.map((t, i) => (
+            <button
+              key={t.name}
+              role="tab"
+              aria-selected={idx === i}
+              aria-label={`Show testimonial ${i + 1}`}
+              onClick={() => embla?.scrollTo(i)}
+              className={cn('h-2 rounded-full transition-all duration-500', idx === i ? 'w-10 bg-accent' : 'w-2 bg-white/30')}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
