@@ -53,9 +53,9 @@ export const SERVICES = [
   {
     id: 'restaurant-cafes',
     title: 'Restaurant & Cafes',
-    blurb: 'Beautiful outdoor dining spaces, rooftop cafés, green walls, and custom landscapes designed to create memorable guest experiences.',
+    blurb: 'Outdoor dining, rooftop cafés, and green walls that delight guests.',
     detail:
-      'Beautiful outdoor dining spaces, rooftop cafés, green walls, and custom landscapes designed to create memorable guest experiences.',
+      'Outdoor dining, rooftop cafés, and green walls that delight guests.',
     img: IMG.restaurant,
     icon: 'Trees',
   },

@@ -7,15 +7,15 @@ import { FAQS } from '../../data/content'
 export default function FAQ() {
   const [open, setOpen] = useState(0)
   return (
-    <section className="section-pad bg-cream-200/60 dark:bg-surface/40">
+    <section id="faq" className="section-pad bg-white">
       <div className="container-x grid gap-12 lg:grid-cols-12">
         <Reveal className="lg:col-span-4">
           <p className="eyebrow">FAQ</p>
-          <h2 className="mt-3 text-fluid-h2 font-semibold">Questions, answered.</h2>
-          <p className="mt-4 text-muted">Can’t find what you need? Message us on WhatsApp and we’ll reply quickly.</p>
+          <h2 className="mt-3 text-4xl sm:text-5xl lg:text-6xl font-semibold">Questions, answered.</h2>
+          <p className="mt-4 text-stone-600">Can’t find what you need? Message us on WhatsApp and we’ll reply quickly.</p>
         </Reveal>
 
-        <div className="divide-y divide-line/15 lg:col-span-8">
+        <div className="divide-y divide-green-900/15 lg:col-span-8">
           {FAQS.map((f, i) => {
             const isOpen = open === i
             return (
@@ -29,7 +29,7 @@ export default function FAQ() {
                     className="flex w-full items-center justify-between gap-4 py-6 text-left text-lg font-bold"
                   >
                     {f.q}
-                    <motion.span animate={{ rotate: isOpen ? 45 : 0 }} className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand/10">
+                    <motion.span animate={{ rotate: isOpen ? 45 : 0 }} className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-green-900/10">
                       <Icon name="Plus" size={18} />
                     </motion.span>
                   </button>
@@ -46,7 +46,7 @@ export default function FAQ() {
                       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className="pb-6 pr-12 text-muted">{f.a}</p>
+                      <p className="pb-6 pr-12 text-stone-600">{f.a}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>

@@ -29,14 +29,14 @@ export default function Gallery() {
   }, [openIdx, close, step])
 
   return (
-    <section id="projects" className="section-pad">
+    <section id="projects" className="section-pad bg-[#f8f8f4] text-green-950">
       <div className="container-x">
-        <Reveal className="flex flex-wrap items-end justify-between gap-6">
-          <div className="max-w-xl">
+        <Reveal className="mb-10 flex flex-col justify-between gap-8 border-b border-green-900/15 pb-8 lg:mb-12 lg:flex-row lg:items-end lg:gap-12 lg:pb-10">
+          <div className="max-w-2xl">
             <p className="eyebrow">Selected work</p>
-            <h2 className="mt-3 text-fluid-h2 font-semibold">Spaces we’ve brought to life.</h2>
+            <h2 className="mt-3 text-3xl font-semibold sm:text-4xl lg:text-5xl">Spaces we’ve brought to life.</h2>
           </div>
-          <div role="tablist" aria-label="Filter projects" className="flex flex-wrap gap-2">
+          <div role="tablist" aria-label="Filter projects" className="flex max-w-full gap-1 overflow-x-auto pb-1 lg:justify-end">
             {PROJECT_CATS.map((c) => (
               <button
                 key={c}
@@ -44,11 +44,11 @@ export default function Gallery() {
                 aria-selected={cat === c}
                 onClick={() => setCat(c)}
                 className={cn(
-                  'relative rounded-full px-5 py-2 text-sm font-medium transition-colors',
-                  cat === c ? 'text-white' : 'text-fg hover:bg-brand/10',
+                  'relative shrink-0 rounded-full px-4 py-2.5 text-sm font-medium transition-colors sm:px-5',
+                  cat === c ? 'text-white' : 'text-green-900/75 hover:bg-green-900/10 hover:text-green-950',
                 )}
               >
-                {cat === c && <motion.span layoutId="cat-pill" className="absolute inset-0 rounded-full bg-forest dark:bg-sage/30" />}
+                {cat === c && <motion.span layoutId="cat-pill" className="absolute inset-0 rounded-full bg-green-900" />}
                 <span className="relative">{c}</span>
               </button>
             ))}
@@ -56,7 +56,7 @@ export default function Gallery() {
         </Reveal>
 
         <LayoutGroup>
-          <motion.div layout className="mt-12 columns-1 gap-5 sm:columns-2 lg:columns-3 [&>*]:mb-5">
+          <motion.div layout className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:auto-rows-[128px] lg:grid-cols-12 lg:gap-5">
             <AnimatePresence mode="popLayout">
               {items.map((p, i) => (
                 <motion.figure
@@ -66,20 +66,26 @@ export default function Gallery() {
                   animate={{ opacity: 1, clipPath: 'inset(0% 0 0 0)' }}
                   exit={{ opacity: 0, scale: 0.92 }}
                   transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                  className="group relative break-inside-avoid overflow-hidden rounded-3xl"
+                  className={cn('group relative overflow-hidden rounded-[1.5rem] bg-green-900 lg:col-span-4 lg:row-span-2', i === 0 && 'lg:col-span-7 lg:row-span-4', i === 1 && 'lg:col-span-5 lg:row-span-2', i === 2 && 'lg:col-span-5 lg:row-span-2')}
                 >
-                  <button onClick={() => setOpenIdx(i)} className="block w-full" data-cursor="View" aria-label={`Open ${p.title}`}>
+                  <button onClick={() => setOpenIdx(i)} className="block h-full w-full text-left" data-cursor="View" aria-label={`Open ${p.title}`}>
                     <img
                       src={p.img}
                       alt={`${p.title}, ${p.cat} project`}
-                      width="800"
-                      height={p.h === 'tall' ? 1000 : 640}
+                      width="1000"
+                      height={800}
                       loading="lazy"
-                      className={cn('w-full object-cover transition-transform duration-[1200ms] group-hover:scale-110', p.h === 'tall' ? 'aspect-[4/5]' : 'aspect-[5/4]')}
+                      className="h-full min-h-[300px] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04] lg:min-h-0"
                     />
-                    <figcaption className="absolute inset-x-0 bottom-0 translate-y-4 bg-gradient-to-t from-forest-900/85 to-transparent p-5 text-left text-white opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
-                      <p className="text-xs uppercase tracking-widest text-sage-200">{p.cat}</p>
-                      <p className="font-serif text-xl">{p.title}</p>
+                    <span className="absolute inset-0 bg-gradient-to-t from-green-950/85 via-green-950/10 to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-100" />
+                    <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-left text-white sm:p-6">
+                      <span>
+                        <span className="mb-2 block text-[10px] font-semibold uppercase tracking-[0.2em] text-white/75">{p.cat} <span className="px-1">/</span> 0{i + 1}</span>
+                        <span className="font-serif text-2xl sm:text-3xl">{p.title}</span>
+                      </span>
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/50 text-white transition-all duration-300 group-hover:border-white group-hover:bg-white group-hover:text-green-950" aria-hidden="true">
+                        <Icon name="ArrowUpRight" size={18} />
+                      </span>
                     </figcaption>
                   </button>
                 </motion.figure>
@@ -92,7 +98,7 @@ export default function Gallery() {
       <AnimatePresence>
         {openIdx !== null && items[openIdx] && (
           <motion.div
-            className="fixed inset-0 z-[85] flex items-center justify-center bg-black/90 p-4"
+            className="fixed inset-0 z-[85] flex items-center justify-center bg-green-950/95 p-4"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

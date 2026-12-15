@@ -13,9 +13,9 @@ export default function SocialFeed() {
         <Reveal className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="eyebrow">On Instagram</p>
-            <h2 className="mt-3 text-fluid-h2 font-semibold">Daily green inspiration.</h2>
+            <h2 className="mt-3 text-4xl sm:text-5xl lg:text-6xl font-semibold">Daily green inspiration.</h2>
           </div>
-          <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-bold text-accent link-sweep">
+          <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-bold text-amber-600 link-sweep">
             <Icon name="Instagram" size={18} /> Follow us
           </a>
         </Reveal>
@@ -32,7 +32,7 @@ export default function SocialFeed() {
               aria-label={`View ${p.title} on Instagram`}
             >
               <img src={p.img} alt={p.title} width="400" height="400" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
-              <span className="absolute inset-0 grid place-items-center bg-forest/60 text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+              <span className="absolute inset-0 grid place-items-center bg-green-900/60 text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
                 <Icon name="Instagram" size={26} />
               </span>
             </motion.a>

@@ -1,105 +1,117 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
 import Icon from '../ui/Icon'
 import Reveal from '../ui/Reveal'
-import TiltCard from '../ui/TiltCard'
-import MagneticButton from '../ui/MagneticButton'
 import { SERVICES } from '../../data/content'
-import { useAppStore } from '../../store/useAppStore'
-import { scrollToId } from '../../lib/utils'
 
-function Card({ s, onOpen }) {
+const openServicePage = (service) => {
+  window.history.pushState({}, '', `/services/${service.id}`)
+  window.dispatchEvent(new PopStateEvent('popstate'))
+  window.scrollTo(0, 0)
+}
+
+function Card({ s }) {
+  const reduceMotion = useReducedMotion()
+  const targetRotateX = useMotionValue(0)
+  const targetRotateY = useMotionValue(0)
+  const rotateX = useSpring(targetRotateX, { stiffness: 180, damping: 24 })
+  const rotateY = useSpring(targetRotateY, { stiffness: 180, damping: 24 })
+
+  const handlePointerMove = (event) => {
+    if (reduceMotion || event.pointerType === 'touch') return
+    const bounds = event.currentTarget.getBoundingClientRect()
+    const x = (event.clientX - bounds.left) / bounds.width
+    const y = (event.clientY - bounds.top) / bounds.height
+    targetRotateX.set((0.5 - y) * 10)
+    targetRotateY.set((x - 0.5) * 10)
+  }
+
+  const resetTilt = () => {
+    targetRotateX.set(0)
+    targetRotateY.set(0)
+  }
+
   return (
-    <TiltCard className="group flex h-full w-full flex-col overflow-hidden rounded-4xl border border-forest/10 bg-surface shadow-soft transition-shadow duration-300 hover:shadow-lift dark:border-white/10">
-      <div className="relative aspect-[16/10] overflow-hidden">
-        <img
-          src={s.img}
-          alt={`${s.title} by Maple Landscapes`}
-          width="900"
-          height="675"
-          loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-forest-900/60 to-transparent" />
-        <span className="absolute left-5 top-5 grid h-12 w-12 place-items-center rounded-full bg-cream text-forest">
-          <Icon name={s.icon} />
-        </span>
-      </div>
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <h3 className="text-fluid-h3 font-semibold">{s.title}</h3>
-        <p className="mt-2 text-muted">{s.blurb}</p>
-        <button
-          onClick={() => onOpen(s)}
-          className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-bold text-accent"
-          aria-label={`Learn more about ${s.title}`}
-          data-cursor="Open"
-        >
-          Learn more <Icon name="ArrowUpRight" size={16} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-        </button>
-      </div>
-    </TiltCard>
+    <motion.article
+      className={`group flex h-full w-full flex-col items-center rounded-[24px] bg-white px-2 pb-6 pt-4 text-center shadow-[0_10px_30px_rgba(31,74,58,0.08)] sm:px-4 ${reduceMotion ? '' : 'transition-shadow duration-500 hover:shadow-[0_18px_42px_rgba(31,74,58,0.14)]'}`}
+      style={{ rotateX, rotateY, transformPerspective: 1000, transformStyle: 'preserve-3d' }}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={resetTilt}
+      whileHover={reduceMotion ? undefined : {
+        y: -8,
+        scale: 1.04,
+        transition: { duration: 0.5, ease: 'easeOut' },
+      }}
+    >
+      <motion.div
+        className="relative mx-auto aspect-[4/3] w-full overflow-visible"
+        style={{ translateZ: 24 }}
+      >
+        <div className="absolute inset-0 flex items-center justify-center overflow-hidden rounded-[22px]">
+          <img
+            src={s.img}
+            alt={`${s.title} by Maple Landscapes`}
+            loading="lazy"
+            className={`h-auto w-auto max-h-full max-w-full rounded-[22px] border border-[#1F4A3A]/20 object-contain ${reduceMotion ? '' : 'transition-transform duration-500 ease-out group-hover:scale-[1.04]'}`}
+          />
+        </div>
+        <div className="absolute -bottom-5 left-1/2 z-10 -translate-x-1/2">
+          <motion.span
+            className="grid h-12 w-12 place-items-center rounded-full border-4 border-white bg-white text-[#1F4A3A] shadow-md"
+            style={{ translateZ: 48 }}
+          >
+            <Icon name={s.icon} size={20} />
+          </motion.span>
+        </div>
+      </motion.div>
+      <motion.div
+        className="flex flex-1 flex-col items-center px-1 pt-12 sm:px-3"
+        style={{ translateZ: 18 }}
+      >
+        <h3 className="text-xl font-semibold leading-snug text-[#1F4A3A] sm:text-2xl">
+          <button
+            type="button"
+            onClick={() => openServicePage(s)}
+            className="transition-colors hover:text-[#1F4A3A]"
+            aria-label={`Explore more about ${s.title}`}
+          >
+            {s.title}
+          </button>
+        </h3>
+        <p className="mt-2 max-w-xs text-sm leading-5 text-stone-600">{s.blurb}</p>
+        <div className="mt-auto pt-6">
+          <button
+            type="button"
+            onClick={() => openServicePage(s)}
+            className="inline-flex items-center gap-2 rounded-full bg-[#1F4A3A] px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-colors duration-500 hover:bg-[#183D30] hover:shadow-md"
+            aria-label={`Explore ${s.title} services`}
+          >
+            Explore More
+          </button>
+        </div>
+      </motion.div>
+    </motion.article>
   )
 }
 
 export default function Services() {
-  const { activeService, setActiveService } = useAppStore()
-
   return (
-    <section id="services" className="py-14 bg-cream-200/60 dark:bg-surface/40 sm:py-16 lg:py-20">
+    <section aria-labelledby="services" className="bg-white py-16 sm:py-20 lg:py-24" style={{ fontFamily: "'Poppins', sans-serif" }}>
       <div className="mx-auto w-full max-w-screen-2xl px-5 sm:px-8 lg:px-10 2xl:px-12">
-        <Reveal className="max-w-2xl">
-          <p className="eyebrow">What we do</p>
-          <h2 className="mt-3 text-fluid-h2 font-semibold">
-            Six ways we turn spaces into <span className="italic text-gradient">living places.</span>
+        <Reveal className="mx-auto max-w-6xl text-center">
+          <h2 id="services" className="scroll-mt-24 font-serif text-3xl font-semibold leading-tight tracking-tight text-[#1F4A3A] sm:text-4xl lg:text-[54px] lg:leading-[1.1]">
+            Transform Your <span className="text-[#1F4A3A]">Place</span> with Our <span className="text-[#1F4A3A]">Services</span>
           </h2>
+          <p className="mx-auto mt-5 max-w-6xl text-sm leading-relaxed text-stone-600 sm:text-base">
+            Transform your outdoor space with our expert gardening services! From custom landscaping to regular maintenance, we create beautiful, functional gardens that suit your style. Whether you're looking to enhance your lawn or install new plant beds!
+          </p>
         </Reveal>
 
-        <div className="mt-8 grid auto-rows-fr gap-6 md:grid-cols-2 lg:grid-cols-3 xl:gap-8">
+        <div className="mt-14 grid auto-rows-fr grid-cols-2 items-stretch gap-x-4 gap-y-8 sm:gap-x-6 lg:mt-14 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-12">
           {SERVICES.map((s) => (
-            <Card key={s.id} s={s} onOpen={setActiveService} />
+            <Card key={s.id} s={s} />
           ))}
         </div>
       </div>
-
-      <AnimatePresence>
-        {activeService && (
-          <motion.div
-            className="fixed inset-0 z-[80] flex justify-end bg-black/50 backdrop-blur-sm"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setActiveService(null)}
-            role="dialog"
-            aria-modal="true"
-            aria-label={activeService.title}
-          >
-            <motion.aside
-              className="h-full w-full max-w-md overflow-y-auto bg-surface p-7 shadow-lift sm:rounded-l-4xl"
-              initial={{ x: '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ type: 'spring', stiffness: 260, damping: 32 }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button onClick={() => setActiveService(null)} className="ml-auto grid h-10 w-10 place-items-center rounded-full bg-brand/10" aria-label="Close">
-                <Icon name="X" size={18} />
-              </button>
-              <img src={activeService.img} alt={activeService.title} width="900" height="675" className="mt-4 aspect-[4/3] w-full rounded-3xl object-cover" />
-              <h3 className="mt-6 text-3xl font-semibold">{activeService.title}</h3>
-              <p className="mt-3 text-muted">{activeService.detail}</p>
-              <MagneticButton
-                as="button"
-                className="mt-8 w-full"
-                onClick={() => {
-                  setActiveService(null)
-                  setTimeout(() => scrollToId('contact'), 200)
-                }}
-              >
-                Enquire about this service
-              </MagneticButton>
-            </motion.aside>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   )
 }

@@ -1,24 +1,26 @@
-import hero from '../assets/hero.jpg'
 import about from '../assets/about.jpg'
-import vertical from '../assets/vertical.png'
-import balcony from '../assets/balcony.png'
-import indoor from '../assets/indoor.png'
-import landscape from '../assets/landscape.png'
-import gifting from '../assets/gifting.png'
-import before from '../assets/before.png'
-import after from '../assets/after.png'
-import g1 from '../assets/g1.jpg'
-import g2 from '../assets/g2.jpg'
-import g3 from '../assets/g3.jpg'
-import g4 from '../assets/g4.jpg'
-import g5 from '../assets/g5.jpg'
-import g6 from '../assets/g6.jpg'
-import restaurant from '../assets/restaurant.png'
+import verticalOne from '../assets/vertical_1-optimized.jpg'
+import verticalTwo from '../assets/vertical_2-optimized.jpg'
+import hero from '../assets/hero-optimized.jpg'
+import vertical from '../assets/vertical-optimized.jpg'
+import balcony from '../assets/balcony-optimized.jpg'
+import indoor from '../assets/indoor-optimized.jpg'
+import landscape from '../assets/landscape-optimized.jpg'
+import gifting from '../assets/gifting-optimized.jpg'
+import before from '../assets/before-optimized.jpg'
+import after from '../assets/after-optimized.jpg'
+import g1 from '../assets/g1.png'
+import g2 from '../assets/g2.png'
+import g3 from '../assets/g3.png'
+import g4 from '../assets/g4.png'
+import g5 from '../assets/compact-garden-unsplash.jpg'
+import g6 from '../assets/feature-wall-unsplash.jpg'
+import restaurant from '../assets/restaurant-optimized.jpg'
 // Central place for contact details and site-wide constants.
 // TODO: replace placeholders with real details.
 export const SITE = {
   name: 'Maple Landscapes',
-  founder: 'Vaishnavi Patwari',
+  founder: 'Patwari Vaishnavi',
   phone: '+91 79934 64462',
   phoneHref: 'tel:+917993464462',
   whatsapp: '917993464462', // country code + number, no "+"
@@ -42,7 +44,6 @@ export const NAV = [
 ]
 
 export const IMG = {
-  hero,
   about,
   vertical,
   balcony,
@@ -58,4 +59,7 @@ export const IMG = {
   g5,
   g6,
   restaurant,
+  hero,
+  verticalOne,
+  verticalTwo,
 }

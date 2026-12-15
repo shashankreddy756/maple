@@ -3,9 +3,9 @@ import Lenis from 'lenis'
 import { gsap, ScrollTrigger } from '../lib/gsap'
 import { prefersReducedMotion } from '../lib/utils'
 
-export default function useLenis() {
+export default function useLenis(enabled = true) {
   useEffect(() => {
-    if (prefersReducedMotion()) return
+    if (!enabled || prefersReducedMotion()) return
     const lenis = new Lenis({ duration: 1.15, smoothWheel: true })
     window.__lenis = lenis
     lenis.on('scroll', ScrollTrigger.update)
@@ -17,5 +17,5 @@ export default function useLenis() {
       lenis.destroy()
       window.__lenis = undefined
     }
-  }, [])
+  }, [enabled])
 }

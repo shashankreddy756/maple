@@ -19,7 +19,7 @@ export function LeafShape({ className = '', style }) {
   return (
     <svg viewBox="0 0 100 100" className={className} style={style} aria-hidden="true">
       <path d="M50 4 C90 24 96 68 50 96 C4 68 10 24 50 4 Z" fill="currentColor" />
-      <path d="M50 12 L50 90" stroke="rgba(255,255,255,0.35)" strokeWidth="2" fill="none" />
+      <path d="M50 12 L50 90" stroke="currentColor" strokeWidth="2" fill="none" opacity="0.35" />
     </svg>
   )
 }

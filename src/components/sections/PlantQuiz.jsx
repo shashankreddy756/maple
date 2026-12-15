@@ -49,16 +49,16 @@ export default function PlantQuiz() {
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <Reveal>
             <p className="eyebrow">Plant finder</p>
-            <h2 className="mt-3 text-fluid-h2 font-semibold">Not sure what to grow? Take our 30-second quiz.</h2>
-            <p className="mt-4 text-fluid-lead text-muted">Answer four quick questions and we’ll suggest plants and a service that fit your space.</p>
+            <h2 className="mt-3 text-4xl sm:text-5xl lg:text-6xl font-semibold">Not sure what to grow? Take our 30-second quiz.</h2>
+            <p className="mt-4 text-lg sm:text-xl text-stone-600">Answer four quick questions and we’ll suggest plants and a service that fit your space.</p>
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="glass-solid rounded-4xl p-6 shadow-soft sm:p-9" aria-live="polite">
+            <div className="glass-solid rounded-3xl p-6 shadow-md sm:p-9" aria-live="polite">
               {!done && (
                 <div className="mb-6 flex gap-1.5" aria-label={`Question ${step + 1} of ${QUIZ.length}`}>
                   {QUIZ.map((_, i) => (
-                    <span key={i} className={`h-1.5 flex-1 rounded-full transition-colors duration-500 ${i <= step ? 'bg-accent' : 'bg-line/15'}`} />
+                    <span key={i} className={`h-1.5 flex-1 rounded-full transition-colors duration-500 ${i <= step ? 'bg-amber-600' : 'bg-green-900/15'}`} />
                   ))}
                 </div>
               )}
@@ -71,7 +71,7 @@ export default function PlantQuiz() {
                         <button
                           key={o}
                           onClick={() => choose(o)}
-                          className="rounded-2xl border border-line/15 px-5 py-4 text-left font-medium transition-all hover:border-accent hover:bg-accent/10 hover:pl-7"
+                          className="rounded-2xl border border-green-900/15 px-5 py-4 text-left font-medium transition-all hover:border-amber-600 hover:bg-amber-600/10 hover:pl-7"
                         >
                           {o}
                         </button>
@@ -80,23 +80,23 @@ export default function PlantQuiz() {
                   </motion.div>
                 ) : (
                   <motion.div key="res" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}>
-                    <span className="grid h-12 w-12 place-items-center rounded-full bg-accent text-white">
+                    <span className="grid h-12 w-12 place-items-center rounded-full bg-amber-600 text-stone-800">
                       <Icon name="Check" />
                     </span>
                     <h3 className="mt-4 text-2xl font-semibold">Your picks</h3>
                     <ul className="mt-4 flex flex-wrap gap-2">
                       {rec.picks.map((p) => (
-                        <li key={p} className="rounded-full bg-brand/10 px-4 py-2 text-sm font-bold">{p}</li>
+                        <li key={p} className="rounded-full bg-green-900/10 px-4 py-2 text-sm font-bold">{p}</li>
                       ))}
                     </ul>
-                    <p className="mt-4 text-muted">
-                      Recommended service: <strong className="text-fg">{rec.service}</strong>. {rec.tip}
+                    <p className="mt-4 text-stone-600">
+                      Recommended service: <strong className="text-stone-800">{rec.service}</strong>. {rec.tip}
                     </p>
                     <div className="mt-6 flex flex-wrap gap-3">
                       <MagneticButton href={waLink(msg)} target="_blank" rel="noopener noreferrer" onClick={() => track('quiz_whatsapp')}>
                         Send my picks on WhatsApp
                       </MagneticButton>
-                      <button onClick={reset} className="rounded-full px-5 py-3 text-sm font-bold text-muted hover:text-fg">Retake quiz</button>
+                      <button onClick={reset} className="rounded-full px-5 py-3 text-sm font-bold text-stone-600 hover:text-stone-800">Retake quiz</button>
                     </div>
                   </motion.div>
                 )}

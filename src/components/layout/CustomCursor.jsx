@@ -38,7 +38,7 @@ export default function CustomCursor() {
       aria-hidden="true"
     >
       <div
-        className={`flex items-center justify-center rounded-full bg-accent/80 text-[11px] font-bold uppercase tracking-wider text-white mix-blend-normal transition-all duration-300 ${
+        className={`flex items-center justify-center rounded-full bg-amber-600/80 text-[11px] font-bold uppercase tracking-wider text-white mix-blend-normal transition-all duration-300 ${
           cursor.label ? 'h-16 w-16' : cursor.hover ? 'h-10 w-10 opacity-60' : 'h-3 w-3'
         }`}
       >

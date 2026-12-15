@@ -1,108 +1,139 @@
-import { useState } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
 import Icon from '../ui/Icon'
 import { NAV, SITE } from '../../data/site'
 import { SERVICES } from '../../data/content'
 import { scrollToId, track } from '../../lib/utils'
 
-export default function Footer() {
-  const [done, setDone] = useState(false)
-  const { scrollYProgress } = useScroll()
-  const dash = useTransform(scrollYProgress, [0, 1], [0, 1])
-
+export default function Footer({ staticMode = false }) {
   return (
-    <footer className="relative overflow-hidden bg-forest-900 text-cream">
-      <div className="container-x pt-20">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <h2 className="font-serif text-3xl sm:text-4xl">Let’s grow something beautiful.</h2>
-            <p className="mt-4 max-w-md text-cream/70">Seasonal plant care tips and project updates, once a month. No spam.</p>
-            <form
-              className="mt-6 flex max-w-md gap-2"
-              onSubmit={(e) => {
-                e.preventDefault()
-                setDone(true)
-                track('newsletter_signup')
-              }}
+    <footer className="relative overflow-hidden bg-white text-[#16163a]">
+      {!staticMode && <div className="border-b border-sky-200 bg-sky-100">
+        <div className="container-x flex min-h-[170px] flex-col justify-center gap-7 py-10 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
+          <div className="max-w-xl">
+            <h2 className="text-[30px] font-black leading-tight tracking-tight sm:text-[38px]">
+              Sign up to our news &amp; offers
+            </h2>
+            <p className="mt-2 text-sm text-[#302b67] sm:text-base">
+              Be the first to know about fresh projects, seasonal care tips and exclusive offers!
+            </p>
+          </div>
+          <form
+            className="flex w-full max-w-[520px] rounded-full border border-[#dadde3] bg-[#f6f6f6] p-1.5"
+            onSubmit={(e) => {
+              e.preventDefault()
+              const email = new FormData(e.currentTarget).get('newsletter-email')
+              const subject = encodeURIComponent('Maple Landscapes updates')
+              const body = encodeURIComponent(`Please send news and offers to ${email}.`)
+              track('newsletter_request')
+              window.location.href = `mailto:${SITE.email}?subject=${subject}&body=${body}`
+            }}
+          >
+            <label htmlFor="newsletter-email" className="sr-only">Email address</label>
+            <input
+              id="newsletter-email"
+              name="newsletter-email"
+              type="email"
+              required
+              placeholder="email@address.com"
+              className="min-w-0 flex-1 rounded-full bg-transparent px-5 text-sm text-[#16163a] outline-none placeholder:text-[#8b8b98]"
+            />
+            <button
+              type="submit"
+              className="shrink-0 rounded-full bg-[#00c853] px-7 py-3 text-sm font-bold text-white transition-colors hover:bg-[#00ad47]"
             >
-              <label htmlFor="nl" className="sr-only">Email address</label>
-              <input
-                id="nl"
-                type="email"
-                required
-                placeholder="you@email.com"
-                className="w-full rounded-full border border-white/20 bg-white/5 px-5 py-3 text-sm outline-none placeholder:text-cream/40 focus:border-sage"
-              />
-              <button className="btn btn-primary shrink-0" aria-label="Subscribe">
-                {done ? <Icon name="Check" size={18} /> : <Icon name="Send" size={18} />}
-              </button>
-            </form>
+              Sign up
+            </button>
+          </form>
+        </div>
+      </div>}
+
+      <div className="container-x">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:gap-x-10 sm:gap-y-12 sm:py-14 lg:grid-cols-[1.55fr_0.65fr_1fr_1fr_1fr] lg:gap-8 lg:py-16">
+          <div className="col-span-2 lg:col-span-1">
+            <button onClick={() => scrollToId('home')} className="inline-flex items-end gap-2 text-left" aria-label="Maple Landscapes home">
+              <span className="grid h-11 w-11 place-items-center rounded-full bg-green-900 text-white">
+                <Icon name="Sprout" size={28} />
+              </span>
+              <span>
+                <span className="block text-[25px] font-black leading-none tracking-tight text-green-900">MAPLE</span>
+                <span className="mt-1 block text-[9px] font-bold uppercase tracking-[0.28em] text-[#697b66]">LANDSCAPES</span>
+              </span>
+            </button>
+            <p className="mt-7 max-w-xs text-sm leading-6 text-[#505d58]">
+              Thoughtful green spaces, premium plants and trusted landscape expertise for homes and workplaces.
+            </p>
+            <h3 className="mt-7 text-xs font-black uppercase tracking-[0.12em] text-[#505d58]">Follow us</h3>
+            <div className="mt-3 flex items-center gap-3">
+              <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="grid h-10 w-10 place-items-center rounded-full border border-[#e2e4e7] bg-white text-[#555d65] shadow-sm transition-transform hover:-translate-y-0.5">
+                <Icon name="Instagram" size={16} />
+              </a>
+              <a href={`mailto:${SITE.email}`} aria-label="Email" className="grid h-10 w-10 place-items-center rounded-full border border-[#e2e4e7] bg-white text-[#555d65] shadow-sm transition-transform hover:-translate-y-0.5">
+                <Icon name="Mail" size={16} />
+              </a>
+              <a href={SITE.phoneHref} aria-label="Call us" className="grid h-10 w-10 place-items-center rounded-full border border-[#e2e4e7] bg-white text-[#555d65] shadow-sm transition-transform hover:-translate-y-0.5">
+                <Icon name="Phone" size={16} />
+              </a>
+            </div>
+
           </div>
 
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-8 lg:col-span-7 lg:grid-cols-3">
-            <div>
-              <h3 className="font-sans text-xs font-bold uppercase tracking-widest text-sage">Explore</h3>
-              <ul className="mt-4 space-y-2.5 text-sm text-cream/80">
-                {NAV.map((n) => (
-                  <li key={n.id}>
-                    <button onClick={() => scrollToId(n.id)} className="link-sweep">{n.label}</button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className="font-sans text-xs font-bold uppercase tracking-widest text-sage">Services</h3>
-              <ul className="mt-4 space-y-2.5 text-sm text-cream/80">
-                {SERVICES.map((s) => (
-                  <li key={s.id}>
-                    <button onClick={() => scrollToId('services')} className="link-sweep">{s.title}</button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="col-span-2 lg:col-span-1">
-              <h3 className="font-sans text-xs font-bold uppercase tracking-widest text-sage">Contact</h3>
-              <ul className="mt-4 space-y-2.5 text-sm text-cream/80">
-                <li><a href={SITE.phoneHref} className="link-sweep">{SITE.phone}</a></li>
-                <li><a href={`mailto:${SITE.email}`} className="link-sweep">{SITE.email}</a></li>
-                <li>{SITE.address}</li>
-                <li>
-                  <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 link-sweep">
-                    <Icon name="Instagram" size={16} /> Instagram
-                  </a>
+          <nav aria-label="Explore">
+            <h3 className="text-xs font-black uppercase tracking-[0.14em] text-[#16163a]">Explore</h3>
+            <ul className="mt-7 space-y-4 text-sm text-[#505d58]">
+              {NAV.map((n) => (
+                <li key={n.id}>
+                  <button onClick={() => scrollToId(n.id)} className={staticMode ? '' : 'link-sweep'}>{n.label}</button>
                 </li>
-              </ul>
-            </div>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Services">
+            <h3 className="text-xs font-black uppercase tracking-[0.14em] text-[#16163a]">Our services</h3>
+            <ul className="mt-7 space-y-4 text-sm text-[#505d58]">
+              {SERVICES.map((service) => (
+                <li key={service.id}>
+                  <button onClick={() => scrollToId('services')} className={staticMode ? '' : 'link-sweep'}>{service.title}</button>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="About Maple">
+            <h3 className="text-xs font-black uppercase tracking-[0.14em] text-[#16163a]">About Maple</h3>
+            <ul className="mt-7 space-y-4 text-sm text-[#505d58]">
+              <li><button onClick={() => scrollToId('about')} className={staticMode ? '' : 'link-sweep'}>Our Story</button></li>
+              <li><button onClick={() => scrollToId('process')} className={staticMode ? '' : 'link-sweep'}>Our Process</button></li>
+              <li><button onClick={() => scrollToId('projects')} className={staticMode ? '' : 'link-sweep'}>Projects</button></li>
+              <li><button onClick={() => scrollToId('testimonials')} className={staticMode ? '' : 'link-sweep'}>Testimonials</button></li>
+              <li><button onClick={() => scrollToId('contact')} className={staticMode ? '' : 'link-sweep'}>Careers</button></li>
+            </ul>
+          </nav>
+
+          <nav aria-label="Help and support">
+            <h3 className="text-xs font-black uppercase tracking-[0.14em] text-[#16163a]">Help &amp; support</h3>
+            <ul className="mt-7 space-y-4 text-sm text-[#505d58]">
+              <li><a href={`mailto:${SITE.email}`} className="link-sweep">Help Center</a></li>
+              <li><button onClick={() => scrollToId('contact')} className={staticMode ? '' : 'link-sweep'}>Site Visits</button></li>
+              <li><a href={SITE.phoneHref} className="link-sweep">Track a Project</a></li>
+              <li><button onClick={() => scrollToId('contact')} className={staticMode ? '' : 'link-sweep'}>Contact Support</button></li>
+              <li><button onClick={() => scrollToId('faq')} className={staticMode ? '' : 'link-sweep'}>FAQs</button></li>
+            </ul>
           </nav>
         </div>
 
-        <motion.p
-          className="mt-16 select-none text-center font-serif font-semibold leading-none text-white/[0.06]"
-          style={{ fontSize: 'clamp(3rem, 14vw, 14rem)' }}
-          initial={{ opacity: 0, y: 60 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1 }}
-          aria-hidden="true"
-        >
-          Maple Landscapes
-        </motion.p>
+      </div>
 
-        <div className="flex flex-col items-center justify-between gap-3 border-t border-white/10 py-6 text-xs text-cream/60 sm:flex-row">
-          <p>© {new Date().getFullYear()} {SITE.name}. Crafted by {SITE.founder}.</p>
-          <button
-            onClick={() => (window.__lenis ? window.__lenis.scrollTo(0, { duration: 1.6 }) : window.scrollTo({ top: 0, behavior: 'smooth' }))}
-            className="relative grid h-12 w-12 place-items-center rounded-full"
-            aria-label="Back to top"
-          >
-            <svg className="absolute inset-0 -rotate-90" viewBox="0 0 48 48" aria-hidden="true">
-              <circle cx="24" cy="24" r="21" fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="2" />
-              <motion.circle cx="24" cy="24" r="21" fill="none" stroke="#C8643B" strokeWidth="2" strokeLinecap="round" style={{ pathLength: dash }} />
-            </svg>
-            <Icon name="ArrowUp" size={16} />
-          </button>
+      <div className="border-t border-[#dfe1e4] bg-white">
+        <div className="container-x flex min-h-[68px] flex-col items-center justify-between gap-4 py-5 text-center text-xs text-[#505d58] sm:flex-row sm:flex-wrap sm:gap-3 sm:text-left lg:flex-nowrap">
+          <p>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
+          <p>Designed for greener living</p>
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:justify-end">
+            <button onClick={() => scrollToId('contact')} className="link-sweep">Terms of Service</button>
+            <button onClick={() => scrollToId('contact')} className="link-sweep">Privacy Policy</button>
+          </div>
         </div>
       </div>
+
     </footer>
   )
 }

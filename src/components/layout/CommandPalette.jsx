@@ -49,7 +49,7 @@ export default function CommandPalette() {
     <AnimatePresence>
       {paletteOpen && (
         <motion.div
-          className="fixed inset-0 z-[110] flex items-start justify-center bg-black/50 px-4 pt-[15vh] backdrop-blur-sm"
+          className="fixed inset-0 z-[110] flex items-start justify-center bg-green-950/50 px-4 pt-[15vh] backdrop-blur-sm"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -62,10 +62,10 @@ export default function CommandPalette() {
             initial={{ y: -20, scale: 0.97 }}
             animate={{ y: 0, scale: 1 }}
             exit={{ y: -20, opacity: 0 }}
-            className="w-full max-w-lg overflow-hidden rounded-3xl bg-surface shadow-lift"
+            className="w-full max-w-lg overflow-hidden rounded-3xl bg-white shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center gap-3 border-b border-line/10 px-5 py-4">
+            <div className="flex items-center gap-3 border-b border-green-900/10 px-5 py-4">
               <Icon name="Search" size={18} />
               <input
                 ref={input}
@@ -73,16 +73,16 @@ export default function CommandPalette() {
                 onChange={(e) => setQ(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && results[0] && run(results[0])}
                 placeholder="Jump to a section or service..."
-                className="w-full bg-transparent text-base outline-none placeholder:text-muted"
+                className="w-full bg-transparent text-base outline-none placeholder:text-stone-600"
                 aria-label="Search sections and services"
               />
-              <kbd className="rounded bg-line/10 px-2 py-0.5 text-xs text-muted">Esc</kbd>
+              <kbd className="rounded bg-green-900/10 px-2 py-0.5 text-xs text-stone-600">Esc</kbd>
             </div>
             <ul className="max-h-72 overflow-auto p-2">
-              {results.length === 0 && <li className="px-4 py-6 text-center text-sm text-muted">No results</li>}
+              {results.length === 0 && <li className="px-4 py-6 text-center text-sm text-stone-600">No results</li>}
               {results.map((r) => (
                 <li key={r.label}>
-                  <button onClick={() => run(r)} className="w-full rounded-xl px-4 py-3 text-left text-sm hover:bg-brand/10 focus-visible:bg-brand/10">
+                  <button onClick={() => run(r)} className="w-full rounded-xl px-4 py-3 text-left text-sm hover:bg-green-900/10 focus-visible:bg-green-900/10">
                     {r.label}
                   </button>
                 </li>
